@@ -1,24 +1,28 @@
-import logo from './logo.svg';
+//import logo from './logo.svg';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Layout from './component/layout/Layout';
 import './App.css';
+import './custom.css';
+import Home from './pages/Home';
+import Counters from './pages/Counters';
+import Todo from './pages/Todo';
+import TextForm from './pages/TextForm';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <BrowserRouter>
+      <Routes>
+       
+       <Route path='/' element={<Layout/>}>
+        <Route index element={<Home />}></Route>
+        <Route path='/counters' element={<Counters />}></Route>
+        <Route path='/todo' element={<Todo />}></Route>
+        <Route path='/textform' element={<TextForm tittle="Enter the text to analyze below"/>}></Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
+    </>
   );
 }
 
